@@ -9,8 +9,8 @@ def launch_website_and_verify():
     driver = webdriver.Chrome()
     driver.get("https://demoqa.com/buttons")
     driver.maximize_window()
-    # driver.implicitly_wait(10)
-    time.sleep(3)
+    driver.implicitly_wait(4)
+    # time.sleep(3)
     
     double_button = driver.find_element(By.ID, "doubleClickBtn")
     ActionChains(driver).double_click(double_button).perform()
