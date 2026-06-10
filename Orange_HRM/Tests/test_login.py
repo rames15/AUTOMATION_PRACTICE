@@ -1,20 +1,25 @@
-from Orange_HRM.pages.login_page import LoginPage
+"""
+Test cases for login functionality
+"""
+import pytest
 from selenium.webdriver.common.by import By
+from pages.login_page import LoginPage
+from conftest import URL
 
 
-def test_login(driver):
+class TestLogin:
+    """Login test cases"""
 
-    driver.get(
-        "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"
-    )
+    def test_login_success(self, driver):
+        """Test successful login"""
+        login_page = LoginPage(driver)
+        login_page.open_page(URL)
+        login_page.login("Admin", "admin123")
 
-    login_page = LoginPage(driver)
+        # Verify successful login by checking for search element
+        assert driver.find_element(
+            By.XPATH,
+            "//input[@placeholder='Search']"
+        ).is_displayed()
 
-    login_page.login("Admin", "admin123")
-
-    assert driver.find_element(
-        By.XPATH,
-        "//input[@placeholder='Search']"
-    ).is_displayed()
-
-    print("Login Successful")
+        print("Login Successful")
